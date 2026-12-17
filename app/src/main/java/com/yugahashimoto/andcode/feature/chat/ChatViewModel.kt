@@ -3556,7 +3556,9 @@ class ChatViewModel(
         if (newest.role == "user") return false
         val answeredThisPrompt =
             messages.any { it.info.role != "user" && it.info.id !in messageIdsBeforeSend }
-        return answeredThisPrompt && (newest.error != null || newest.time.completed != null)
+        // A completed timestamp next to a tool call still in flight is not the end of the turn.
+        val completed = newest.time.completed != null && !inspectRun(messages).hasRunningTool
+        return answeredThisPrompt && (newest.error != null || completed)
     }
 
     /**
@@ -3595,7 +3597,7 @@ class ChatViewModel(
         if (state.permissions.isNotEmpty() || state.pendingQuestions.isNotEmpty()) return false
         // A tool still in flight, or a retry the runtime announced, is the run working. The
         // transcript says so whatever the timestamps do.
-        return signals.runningTool == null && state.retry == null
+        return !signals.hasRunningTool && state.retry == null
     }
 
     private fun shouldSummarizeBeforePrompt(): Boolean =
