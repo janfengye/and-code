@@ -544,6 +544,7 @@
     <string name="drawer_chat_archived">تمت أرشفة الدردشة</string>
     <string name="drawer_undo">تراجع</string>
     <string name="drawer_rename_failed">تعذّرت إعادة تسمية الدردشة</string>
+    <string name="drawer_delete_some_failed">تعذّر حذف بعض الدردشات</string>
     <string name="drawer_features">الميزات</string>
     <string name="drawer_plan_label">الخطة المجانية</string>
     <string name="drawer_user_email_placeholder">user@example.com</string>
@@ -1095,6 +1096,12 @@
     <string name="diagnostics_max">الحد الأقصى</string>
     <string name="diagnostics_section_storage">التخزين</string>
     <string name="diagnostics_available">متاح</string>
+    <string name="diagnostics_storage_environment">بيئات Linux</string>
+    <string name="diagnostics_storage_workspace">مساحة العمل</string>
+    <string name="diagnostics_storage_cache">ذاكرة التنزيلات المؤقتة</string>
+    <string name="diagnostics_storage_logs">السجلات</string>
+    <string name="diagnostics_storage_temp">الملفات المؤقتة</string>
+    <string name="diagnostics_storage_calculating">جارٍ الحساب…</string>
     <string name="diagnostics_copy_button">نسخ التشخيص</string>
 
     <!-- Session detail -->

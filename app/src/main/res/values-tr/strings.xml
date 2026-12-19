@@ -499,6 +499,7 @@
     <string name="drawer_chat_archived">Sohbet arşivlendi</string>
     <string name="drawer_undo">Geri al</string>
     <string name="drawer_rename_failed">Sohbet yeniden adlandırılamadı</string>
+    <string name="drawer_delete_some_failed">Bazı sohbetler silinemedi</string>
     <string name="drawer_features">Özellikler</string>
     <string name="drawer_plan_label">Ücretsiz plan</string>
     <string name="drawer_user_email_placeholder">user@example.com</string>
@@ -1061,6 +1062,12 @@
     <string name="diagnostics_max">Maksimum</string>
     <string name="diagnostics_section_storage">Depolama</string>
     <string name="diagnostics_available">Mevcut</string>
+    <string name="diagnostics_storage_environment">Linux ortamları</string>
+    <string name="diagnostics_storage_workspace">Çalışma alanı</string>
+    <string name="diagnostics_storage_cache">İndirme önbelleği</string>
+    <string name="diagnostics_storage_logs">Günlükler</string>
+    <string name="diagnostics_storage_temp">Geçici dosyalar</string>
+    <string name="diagnostics_storage_calculating">Hesaplanıyor…</string>
     <string name="diagnostics_copy_button">Tanılamayı kopyala</string>
 
     <!-- Session detail -->

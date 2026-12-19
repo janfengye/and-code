@@ -520,6 +520,7 @@
     <string name="drawer_chat_archived">Chat archivado</string>
     <string name="drawer_undo">Deshacer</string>
     <string name="drawer_rename_failed">No se pudo cambiar el nombre del chat</string>
+    <string name="drawer_delete_some_failed">No se pudieron eliminar algunos chats</string>
     <string name="drawer_features">Funciones</string>
     <string name="drawer_plan_label">Plan gratuito</string>
     <string name="drawer_user_email_placeholder">user@example.com</string>
@@ -1068,6 +1069,12 @@
     <string name="diagnostics_max">Máximo</string>
     <string name="diagnostics_section_storage">Almacenamiento</string>
     <string name="diagnostics_available">Disponible</string>
+    <string name="diagnostics_storage_environment">Entornos Linux</string>
+    <string name="diagnostics_storage_workspace">Espacio de trabajo</string>
+    <string name="diagnostics_storage_cache">Caché de descargas</string>
+    <string name="diagnostics_storage_logs">Registros</string>
+    <string name="diagnostics_storage_temp">Archivos temporales</string>
+    <string name="diagnostics_storage_calculating">Calculando…</string>
     <string name="diagnostics_copy_button">Copiar diagnóstico</string>
 
     <!-- Session detail -->

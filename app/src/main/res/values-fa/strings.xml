@@ -499,6 +499,7 @@
     <string name="drawer_chat_archived">گفتگو بایگانی شد</string>
     <string name="drawer_undo">واگرد</string>
     <string name="drawer_rename_failed">تغییر نام گفتگو نشد</string>
+    <string name="drawer_delete_some_failed">برخی گفتگوها حذف نشدند</string>
     <string name="drawer_features">ویژگی‌ها</string>
     <string name="drawer_plan_label">طرح رایگان</string>
     <string name="drawer_user_email_placeholder">user@example.com</string>
@@ -1061,6 +1062,12 @@
     <string name="diagnostics_max">حداکثر</string>
     <string name="diagnostics_section_storage">حافظه ذخیره‌سازی</string>
     <string name="diagnostics_available">در دسترس</string>
+    <string name="diagnostics_storage_environment">محیط‌های Linux</string>
+    <string name="diagnostics_storage_workspace">فضای کاری</string>
+    <string name="diagnostics_storage_cache">حافظهٔ پنهان دانلودها</string>
+    <string name="diagnostics_storage_logs">گزارش‌ها</string>
+    <string name="diagnostics_storage_temp">فایل‌های موقت</string>
+    <string name="diagnostics_storage_calculating">در حال محاسبه…</string>
     <string name="diagnostics_copy_button">کپی تشخیص‌ها</string>
 
     <!-- Session detail -->
