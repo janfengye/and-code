@@ -41,11 +41,14 @@ import com.yugahashimoto.andcode.di.viewModelModule
 import com.yugahashimoto.andcode.feature.actions.ProjectActionsFileReader
 import com.yugahashimoto.andcode.feature.androidcontrol.AndroidControlBridge
 import com.yugahashimoto.andcode.feature.androidcontrol.AppAndroidControlExecutor
+import com.yugahashimoto.andcode.feature.androidcontrol.MainScreenScreenshot
 import com.yugahashimoto.andcode.feature.androidcontrol.agentdisplay.AgentDisplaySession
 import com.yugahashimoto.andcode.feature.androidcontrol.agentdisplay.agentDisplayStatusProvider
 import com.yugahashimoto.andcode.feature.androidcontrol.agentdisplay.createAgentDisplaySession
 import com.yugahashimoto.andcode.feature.androidcontrol.agentdisplay.withAgentDisplay
 import com.yugahashimoto.andcode.feature.androidcontrol.apkArchivePackageName
+import com.yugahashimoto.andcode.feature.assistant.AnswerReader
+import com.yugahashimoto.andcode.feature.assistant.ttsSettings
 import com.yugahashimoto.andcode.feature.chat.InterruptedRunTracker
 import com.yugahashimoto.andcode.feature.chat.ProcessExitReasons
 import com.yugahashimoto.andcode.feature.schedule.AppScheduleStore
@@ -63,6 +66,7 @@ import com.yugahashimoto.andcode.runtime.LocalRuntimeStatus
 import com.yugahashimoto.andcode.runtime.RuntimeRegistry
 import com.yugahashimoto.andcode.runtime.RuntimeState
 import com.yugahashimoto.andcode.runtime.local.AdbConnectionManager
+import com.yugahashimoto.andcode.runtime.local.AdbPortFinder
 import com.yugahashimoto.andcode.runtime.local.AdbShellRunner
 import com.yugahashimoto.andcode.runtime.local.AgentMcpConfig
 import com.yugahashimoto.andcode.runtime.local.AndroidClaudeMessages
@@ -139,6 +143,15 @@ class AndCodeApplication : Application() {
 
     lateinit var preferences: AppPreferencesRepository
         private set
+
+    /** Reads finished chat answers aloud while the chat's speaker switch is on (#873). */
+    internal val answerReader: AnswerReader by lazy {
+        AnswerReader(
+            context = this,
+            enabled = { preferences.state.value.readAnswersAloud },
+            ttsSettings = { settings.ttsSettings() },
+        )
+    }
 
     /**
      * The single source of truth for whether the device may suspend. Created at the very start of
@@ -618,7 +631,10 @@ class AndCodeApplication : Application() {
         // live `Connected` state is not leased here, since for anyone who has ever paired wireless
         // debugging that state is re-established every 30 seconds and would hold the lock forever;
         // it instead blocks the idle auto-stop directly, in LocalRuntimeService.checkIdleStop.
-        adbConnectionManager.startAutoReconnect(applicationScope)
+        // A context of its own gives the search an NsdManager the ADB settings screen does not use.
+        val adbPortFinder =
+            AdbPortFinder { createPackageContext(packageName, 0).getSystemService(Context.NSD_SERVICE) as? NsdManager }
+        adbConnectionManager.startAutoReconnect(applicationScope, findPort = adbPortFinder::find)
         guestAdbServer =
             createGuestAdbServer(
                 applicationScope,
@@ -847,6 +863,7 @@ class AndCodeApplication : Application() {
                                 adbShellRunner = androidAdbShell,
                                 apkPackageName = { apkGuestPath -> apkArchivePackageName(this, androidControlWorkspace, apkGuestPath) },
                                 agentDisplayStatus = agentDisplayStatusProvider(agentDisplaySession, preferences.state),
+                                mainScreenScreenshot = MainScreenScreenshot(androidControlWorkspace),
                             ),
                         context = this,
                         session = agentDisplaySession,

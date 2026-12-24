@@ -142,6 +142,7 @@
     <string name="home_assistant">Assistente inicial</string>
     <string name="set_default_assistant">Definir como assistente digital padrão</string>
     <string name="voice">Voz</string>
+    <string name="chat_read_answers_aloud">Ler as respostas em voz alta</string>
     <string name="mic_permission_required">A permissão de microfone (RECORD_AUDIO) é necessária para a entrada de voz</string>
     <string name="voice_response">Ler respostas em voz alta</string>
     <string name="continuous_conversation">Conversa contínua</string>
@@ -1595,7 +1596,7 @@
     <string name="android_device_control_title">Permitir que o agente controle este dispositivo Android (MCP)</string>
     <string name="android_device_control_subtitle">Ativa o servidor MCP integrado and-code-android (info do dispositivo, área de transferência, abrir apps, automação de UI via Acessibilidade, notificações e ferramentas ADB sem fio). Desativado por padrão.</string>
     <string name="android_accessibility_service_label">Controle de UI do agente AndCode</string>
-    <string name="android_accessibility_service_description">Serviço opcional usado pelo servidor MCP and-code-android para ler a tela e executar toques, gestos ou digitação quando o controle do dispositivo está ativado nas configurações do AndCode.</string>
+    <string name="android_accessibility_service_description">Serviço opcional usado pelo servidor MCP and-code-android para ler a tela, fazer capturas de tela e executar toques, gestos ou digitação quando o controle do dispositivo está ativado nas configurações do AndCode.</string>
     <string name="android_notification_listener_label">Acesso a notificações do agente AndCode</string>
     <string name="android_accessibility_settings_row">Configurações de Acessibilidade do Android (controle de UI)</string>
     <string name="android_notification_access_settings_row">Configurações de acesso a notificações do Android</string>
