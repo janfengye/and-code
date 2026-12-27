@@ -596,6 +596,10 @@
 
     <!-- Model visibility settings -->
     <string name="model_visibility_row">مدل‌های قابل مشاهده</string>
+    <string name="subagent_model_row">مدل پیش‌فرض زیرعامل‌ها</string>
+    <string name="subagent_model_same">همان مدل گفتگو</string>
+    <string name="subagent_model_body">زیرعامل‌های OpenCode با این مدل کار می‌کنند. گفتگو همان مدلی را که در آن انتخاب کرده‌اید نگه می‌دارد.</string>
+    <string name="subagent_model_save_failed">ذخیرهٔ مدل زیرعامل‌ها ممکن نشد</string>
     <string name="model_visibility_title">مدل‌های قابل مشاهده</string>
     <string name="model_visibility_caption">برای پنهان کردن مدل‌ها از انتخاب‌گر، تیکشان را بردارید.</string>
     <string name="model_visibility_toggle_all">نمایش یا پنهان کردن همهٔ مدل‌های %1$s</string>
@@ -1655,6 +1659,8 @@
     <string name="interrupted_run_ok">فهمیدم</string>
     <string name="claude_import_terminal_sessions_title">وارد کردن نشست‌های ترمینال</string>
     <string name="claude_import_terminal_sessions_subtitle">نمایش یک اکشن در کشو برای وارد کردن گفتگوهای Claude Code که در ترمینال شروع شده‌اند</string>
+    <string name="claude_mod_status_line_title">خط وضعیت ماد</string>
+    <string name="claude_mod_status_line_subtitle">آنچه مادهای Claude Code شما می‌کشند بالای کادر پیام نشان داده می‌شود. از پیام‌های داخلی Claude Code استفاده می‌کند؛ تغییر در گفتگوهای جدید اعمال می‌شود</string>
     <string name="drawer_import_from_terminal">وارد کردن از ترمینال</string>
     <string name="drawer_import_terminal_sessions_none">هیچ نشست ترمینال جدیدی برای وارد کردن نیست</string>
     <string name="drawer_import_terminal_sessions_project_count">%1$d در %2$s</string>
@@ -1742,6 +1748,7 @@
     <string name="agent_accounts_remove_cd">حذف %1$s</string>
     <string name="agent_accounts_remove_title">این حساب ذخیره‌شده حذف شود؟</string>
     <string name="agent_accounts_remove_body">%1$s از این گوشی فراموش می‌شود. خود حساب تغییری نمی‌کند.</string>
+    <string name="agent_accounts_remove_body_active">%1$s همچنان اینجا وارد شده می‌ماند و فقط نسخهٔ ذخیره‌شده‌اش فراموش می‌شود. برای خروج، از «خروج» در بالا استفاده کنید.</string>
     <string name="agent_accounts_remove_confirm">حذف</string>
     <string name="agent_accounts_busy">یک گفتگو روی این عامل در حال اجراست. پس از پایان آن حساب را عوض کنید.</string>
     <string name="agent_accounts_unknown">این ورود هیچ حسابی را مشخص نمی‌کند، پس نمی‌توان آن را جداگانه ذخیره کرد.</string>
@@ -1760,4 +1767,10 @@
     <string name="voice_read_progress_aloud">خواندن پیشرفت با صدای بلند</string>
     <string name="voice_read_progress_aloud_description">وقتی کلید بلندگو کنار کادر پیام روشن است، علاوه بر پاسخ نهایی، آنچه عامل بین مراحلش می‌نویسد هم خوانده شود.</string>
     <string name="voice_turn_failed">پاسخ ناموفق بود: %1$s</string>
+    <plurals name="subagent_group_count">
+        <item quantity="one">%d زیرعامل</item>
+        <item quantity="other">%d زیرعامل</item>
+    </plurals>
+    <string name="subagent_group_running">%1$s · %2$d در حال اجرا</string>
+    <string name="app_update_available">نسخهٔ %1$s منتشر شده است</string>
 </resources>

@@ -175,6 +175,7 @@ import com.yugahashimoto.andcode.ui.navigation.ROUTE_SEARCH
 import com.yugahashimoto.andcode.ui.navigation.ROUTE_SETTINGS
 import com.yugahashimoto.andcode.ui.navigation.ROUTE_SETTINGS_AGENT_CODEX
 import com.yugahashimoto.andcode.ui.navigation.ROUTE_SETTINGS_PROVIDERS
+import com.yugahashimoto.andcode.ui.navigation.ROUTE_SETTINGS_VOICE
 import com.yugahashimoto.andcode.ui.navigation.ROUTE_USAGE
 import com.yugahashimoto.andcode.ui.navigation.ROUTE_WORKSPACES
 import com.yugahashimoto.andcode.ui.navigation.SCHEDULE_DETAIL_ROUTE_PATTERN
@@ -1128,8 +1129,18 @@ fun AndCodeApp(
     )
 
     val startDestination = remember { if (app.settings.onboardingCompleted) ROUTE_CHAT else ROUTE_ONBOARDING }
+    // A setup guide the app was killed in reopens where it was left (#957), once per launch: leaving
+    // the guide clears its progress, so returning to the screen it was opened from stays there.
+    var setupResumeChecked by rememberSaveable { mutableStateOf(false) }
+    val resumeSetupGuideOnce: () -> Unit = {
+        if (!setupResumeChecked) {
+            setupResumeChecked = true
+            if (app.settings.setupGuideProgress != null) navController.navigate(ROUTE_ANDROID_SETUP) { launchSingleTop = true }
+        }
+    }
     val completeOnboardingAndGoToChat: () -> Unit = {
         app.settings.onboardingCompleted = true
+        app.settings.setupGuideProgress = null
         navController.navigate(ROUTE_CHAT) {
             popUpTo(navController.graph.findStartDestination().id) { inclusive = true }
             launchSingleTop = true
@@ -1666,6 +1677,7 @@ fun AndCodeApp(
                         }
 
                         composable(ROUTE_ONBOARDING) {
+                            LaunchedEffect(Unit) { resumeSetupGuideOnce() }
                             OnboardingChoiceScreen(
                                 onSelectAndroid = { navController.navigate(ROUTE_ANDROID_SETUP) },
                                 onSelectRemote = { navController.navigate(ROUTE_REMOTE_CONNECTION) },
@@ -1753,10 +1765,15 @@ fun AndCodeApp(
                                 onDisconnectGitHub = settingsViewModel::disconnectGitHub,
                                 onBack = { navController.popBackStack() },
                                 onFinish = completeOnboardingAndGoToChat,
+                                savedProgress = remember { app.settings.setupGuideProgress },
+                                onProgressChange = { progress -> app.settings.setupGuideProgress = progress },
                             )
                         }
 
                         composable(ROUTE_CHAT) {
+                            // Setup is marked finished once an agent is installed, so a guide killed on a later
+                            // step starts here.
+                            LaunchedEffect(Unit) { resumeSetupGuideOnce() }
                             // Keyed on the runtime too: a deep link that also switches the runtime must run
                             // against the view model of the new runtime, not the previous one's. While no
                             // runtime is selected yet (cold start) the chat backend does not exist and
@@ -1795,6 +1812,9 @@ fun AndCodeApp(
                                         ?: kotlinx.coroutines.flow.MutableStateFlow(null)
                                 }
                             val activeRateLimit by activeRateLimitFlow.collectAsState()
+                            val modStatusLines by remember(selectedRuntime?.id) {
+                                selectedRuntime?.modStatusLines ?: kotlinx.coroutines.flow.MutableStateFlow(emptyMap())
+                            }.collectAsState()
                             var rateLimitsRefreshing by remember(selectedRuntime?.id) { mutableStateOf(false) }
                             LaunchedEffect(selectedRuntime?.id) {
                                 val target = selectedRuntime ?: return@LaunchedEffect
@@ -2029,7 +2049,12 @@ fun AndCodeApp(
                                 },
                                 workspaces = workspaceState.workspaces,
                                 onSelectWorkspace = chatViewModel::selectWorkspace,
+                                modStatus =
+                                    chatState.sessionId
+                                        ?.takeIf { preferences.claudeModStatusLineEnabled }
+                                        ?.let(modStatusLines::get),
                                 onMic = requestVoiceInput,
+                                onOpenVoiceSettings = { navController.navigate(ROUTE_SETTINGS_VOICE) { launchSingleTop = true } },
                                 readAnswersAloud = preferences.readAnswersAloud,
                                 onReadAnswersAloudChange = { enabled ->
                                     app.preferences.setReadAnswersAloud(enabled)
@@ -2163,6 +2188,7 @@ fun AndCodeApp(
                                 onDismissPatchDiff = chatViewModel::dismissPatchDiff,
                                 onLoadDraft = { sessionId -> chatViewModel.loadDraft(sessionId)?.text },
                                 onSaveDraft = { sessionId, text -> chatViewModel.saveDraft(sessionId, text) },
+                                onComposerEdited = chatViewModel::onComposerEdited,
                             )
                             ProjectActionsOverlay(state = projectActionsState, viewModel = projectActionsViewModel)
                             LaunchedEffect(projectActionsState.terminalRequest) {
