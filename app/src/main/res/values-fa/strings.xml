@@ -344,6 +344,11 @@
     <string name="runtime_usage_label">مصرف runtime(محیط اجرا)</string>
     <string name="device_free_space_label">فضای آزاد گوشی</string>
     <string name="opencode_update_title">به‌روزرسانی‌های OpenCode</string>
+    <string name="opencode_bundled_version_metric">نسخه‌ی همراه این برنامه</string>
+    <string name="opencode_version_held_note">تا وقتی OpenCode روی %1$s می‌ماند، بررسی به‌روزرسانی خاموش است.</string>
+    <string name="opencode_hold_version_title">ماندن روی همین نسخه</string>
+    <string name="opencode_hold_version_body">دیگر دنبال نسخه‌های تازه‌ی OpenCode نمی‌گردد. وقتی خود برنامه به‌روز شود، OpenCode باز هم تا نسخه‌ی همراه برنامه بالا می‌رود.</string>
+    <string name="opencode_no_rollback_note">هنوز نسخه‌ی قبلی‌ای روی این دستگاه نیست. بعد از اولین به‌روزرسانی یکی نگه داشته می‌شود.</string>
     <string name="agent_version_label">نسخه</string>
     <string name="agent_status_ready">آماده</string>
     <string name="agent_status_sign_in_required">نیاز به ورود</string>
@@ -1009,6 +1014,14 @@
     <string name="chat_error_zen_free_tier_title">مدل‌های رایگان OpenCode به ورود OpenCode Zen نیاز دارند</string>
     <string name="chat_error_zen_free_tier_body">OpenCode مدل‌های رایگانش را فقط به دسکتاپ و CLI(خط فرمان) رسمی می‌دهد مگر اینکه به OpenCode Zen وارد شوید. در تنظیمات → ارائه‌دهندگان، OpenCode را وصل کنید یا از ارائه‌دهنده دیگری استفاده کنید.</string>
     <string name="chat_error_zen_free_tier_action">باز کردن ارائه‌دهندگان</string>
+    <string name="chat_error_zen_free_quota_title">مدل‌های رایگان OpenCode به سقف رسیدند</string>
+    <string name="chat_error_zen_free_quota_body">مدل‌های رایگان OpenCode Zen سهمیه استفاده دارند و فعلاً تمام شده است. پس از مدتی دوباره در دسترس می‌شود. برای ادامه همین حالا، مدلی از ارائه‌دهنده‌ای که وصل کرده‌اید انتخاب کنید یا مشترک OpenCode Go شوید.</string>
+    <string name="chat_error_interrupted_title">این پاسخ قطع شد</string>
+    <string name="chat_error_interrupted_body">AndCode پیش از تمام شدن این پاسخ بسته شد. آنچه تا اینجا انجام شده بالا مانده است و هیچ ابزاری خودبه‌خود دوباره اجرا نمی‌شود. برای ادامه از اینجا، «ادامه» را بزنید.</string>
+    <string name="chat_error_interrupted_continue">ادامه</string>
+    <string name="chat_interrupted_continue_prompt">برنامه پیش از تمام شدن پاسخ قبلی‌ات بسته شد. کار را از همان جایی که ماندی ادامه بده. پیش از اجرای دوباره‌ی یک ابزار، وضعیت کاری را که انجام می‌داد بررسی کن.</string>
+    <string name="chat_error_pick_model">انتخاب مدل دیگر</string>
+    <string name="chat_error_model_in_use">این گفتگو از %1$s استفاده می‌کند</string>
     <string name="chat_error_region_locked_title">این مدل در منطقه شما در دسترس نیست</string>
     <string name="chat_error_region_locked_body">مدلی که این گفتگو استفاده کرد، یا پیش‌فرض runtime(محیط اجرا) وقتی مدلی انتخاب نشده، در منطقه شما ارائه نمی‌شود. در انتخاب‌گر مدل، مدل دیگری انتخاب کنید یا در تنظیمات → ارائه‌دهندگان یک ارائه‌دهنده وصل کنید.</string>
     <string name="chat_copy_code">کپی کد</string>
@@ -1523,6 +1536,10 @@
     <plurals name="usage_turns">
         <item quantity="one">%d نوبت</item>
         <item quantity="other">%d نوبت</item>
+    </plurals>
+    <plurals name="usage_subchats">
+        <item quantity="one">%d گفتگوی فرعی</item>
+        <item quantity="other">%d گفتگوی فرعی</item>
     </plurals>
     <plurals name="usage_unreadable">
         <item quantity="one">%d گفتگو خوانده نشد، برای همین مصرفش موجود نیست.</item>

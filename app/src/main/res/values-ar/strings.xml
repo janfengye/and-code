@@ -390,6 +390,11 @@
     <string name="runtime_usage_label">استخدام بيئة التشغيل</string>
     <string name="device_free_space_label">المساحة الحرة على الجهاز</string>
     <string name="opencode_update_title">تحديثات OpenCode</string>
+    <string name="opencode_bundled_version_metric">الإصدار المرفق مع التطبيق</string>
+    <string name="opencode_version_held_note">فحص التحديثات متوقف ما دام OpenCode باقيًا على %1$s.</string>
+    <string name="opencode_hold_version_title">البقاء على هذا الإصدار</string>
+    <string name="opencode_hold_version_body">يتوقف البحث عن إصدارات أحدث من OpenCode. وعند تحديث التطبيق نفسه يُرفع OpenCode مع ذلك إلى الإصدار المرفق معه.</string>
+    <string name="opencode_no_rollback_note">لا يوجد بعد إصدار سابق على هذا الجهاز. يُحتفظ بواحد بعد أول تحديث.</string>
     <string name="agent_version_label">الإصدار</string>
     <string name="agent_status_ready">جاهز</string>
     <string name="agent_status_sign_in_required">يلزم تسجيل الدخول</string>
@@ -1043,6 +1048,14 @@
     <string name="chat_error_zen_free_tier_title">نماذج OpenCode المجانية تحتاج إلى تسجيل الدخول إلى Zen</string>
     <string name="chat_error_zen_free_tier_body">يقيّد OpenCode نماذجه المجانية على سطح المكتب وواجهة الأوامر الرسمية ما لم تسجّل الدخول إلى OpenCode Zen. وصّل OpenCode من الإعدادات ← الموفرون، أو استخدم موفرًا آخر.</string>
     <string name="chat_error_zen_free_tier_action">فتح الموفرين</string>
+    <string name="chat_error_zen_free_quota_title">وصلت نماذج OpenCode المجانية إلى حدها</string>
+    <string name="chat_error_zen_free_quota_body">لنماذج OpenCode Zen المجانية حصة استخدام، وقد نفدت الآن. تتجدد بعد فترة. للمتابعة الآن، اختر نموذجًا من مزود قمت بتوصيله، أو اشترك في OpenCode Go.</string>
+    <string name="chat_error_interrupted_title">انقطع هذا الرد</string>
+    <string name="chat_error_interrupted_body">أُغلق AndCode قبل أن ينتهي هذا الرد. ما أُنجز حتى الآن موجود في الأعلى، ولن تعمل أي أداة من جديد من تلقاء نفسها. اضغط على «متابعة» للمتابعة من هنا.</string>
+    <string name="chat_error_interrupted_continue">متابعة</string>
+    <string name="chat_interrupted_continue_prompt">أُغلق التطبيق قبل أن ينتهي ردك الأخير. تابع المهمة من حيث توقفت. تحقق من حالة ما كانت الأداة تفعله قبل تشغيلها مرة أخرى.</string>
+    <string name="chat_error_pick_model">اختيار نموذج آخر</string>
+    <string name="chat_error_model_in_use">تستخدم هذه المحادثة %1$s</string>
     <string name="chat_error_region_locked_title">هذا النموذج غير متاح في منطقتك</string>
     <string name="chat_error_region_locked_body">النموذج المستخدم في هذه المحادثة، أو النموذج الافتراضي لبيئة التشغيل إن لم تختر واحدًا، غير متاح في مكانك. اختر نموذجًا آخر من منتقي النماذج، أو وصّل موفرًا من الإعدادات ← الموفرون.</string>
     <string name="chat_copy_code">نسخ الكود</string>
@@ -1539,6 +1552,14 @@
         <item quantity="few">%d أدوار</item>
         <item quantity="many">%d دورًا</item>
         <item quantity="other">%d دور</item>
+    </plurals>
+    <plurals name="usage_subchats">
+        <item quantity="zero">%d محادثة فرعية</item>
+        <item quantity="one">محادثة فرعية واحدة</item>
+        <item quantity="two">محادثتان فرعيتان</item>
+        <item quantity="few">%d محادثات فرعية</item>
+        <item quantity="many">%d محادثة فرعية</item>
+        <item quantity="other">%d محادثة فرعية</item>
     </plurals>
     <plurals name="usage_unreadable">
         <item quantity="zero">تعذّرت قراءة %d محادثة، لذا استخدامها غير مُدرج.</item>

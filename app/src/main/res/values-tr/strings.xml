@@ -344,6 +344,11 @@
     <string name="runtime_usage_label">Çalışma zamanı kullanımı</string>
     <string name="device_free_space_label">Cihazda boş alan</string>
     <string name="opencode_update_title">OpenCode güncellemeler</string>
+    <string name="opencode_bundled_version_metric">Bu uygulamayla gelen sürüm</string>
+    <string name="opencode_version_held_note">OpenCode %1$s sürümünde kaldığı sürece güncelleme denetimi kapalı.</string>
+    <string name="opencode_hold_version_title">Bu sürümde kal</string>
+    <string name="opencode_hold_version_body">Yeni OpenCode sürümleri aranmaz. Uygulamanın kendisi güncellendiğinde OpenCode yine uygulamayla gelen sürüme yükseltilir.</string>
+    <string name="opencode_no_rollback_note">Bu cihazda henüz önceki bir sürüm yok. İlk güncellemeden sonra bir tane saklanır.</string>
     <string name="agent_version_label">Sürüm</string>
     <string name="agent_status_ready">Hazır</string>
     <string name="agent_status_sign_in_required">Oturum açmanız gerekiyor</string>
@@ -1009,6 +1014,14 @@
     <string name="chat_error_zen_free_tier_title">OpenCode ücretsiz modellerin Zen oturum açması gerekir</string>
     <string name="chat_error_zen_free_tier_body">OpenCode, OpenCode Zen adresinde oturum açmadığınız sürece ücretsiz modellerini resmi masaüstü ve CLI ile sınırlar. Ayarlar → Sağlayıcılar bölümünden OpenCode\'e bağlanın veya başka bir sağlayıcı kullanın.</string>
     <string name="chat_error_zen_free_tier_action">Sağlayıcıları aç</string>
+    <string name="chat_error_zen_free_quota_title">OpenCode\'un ücretsiz modelleri sınıra ulaştı</string>
+    <string name="chat_error_zen_free_quota_body">OpenCode Zen\'in ücretsiz modellerinin bir kullanım hakkı var ve şu an tükendi. Bir süre sonra yenilenir. Hemen devam etmek için bağladığınız bir sağlayıcının modelini seçin veya OpenCode Go\'ya abone olun.</string>
+    <string name="chat_error_interrupted_title">Bu yanıt yarıda kaldı</string>
+    <string name="chat_error_interrupted_body">Bu yanıt bitmeden AndCode kapandı. Şimdiye kadar yapılanlar yukarıda duruyor ve hiçbir araç kendiliğinden yeniden çalışmaz. Buradan devam etmek için Devam et\'e dokunun.</string>
+    <string name="chat_error_interrupted_continue">Devam et</string>
+    <string name="chat_interrupted_continue_prompt">Son yanıtın bitmeden uygulama kapandı. Göreve kaldığın yerden devam et. Bir aracı yeniden çalıştırmadan önce yaptığı işin şu anki durumunu kontrol et.</string>
+    <string name="chat_error_pick_model">Başka model seç</string>
+    <string name="chat_error_model_in_use">Bu sohbet %1$s kullanıyor</string>
     <string name="chat_error_region_locked_title">Bu model bölgenizde kullanılamıyor</string>
     <string name="chat_error_region_locked_body">Bu sohbetin kullandığı model veya hiçbiri seçilmediğinde çalışma zamanının varsayılan modeli, bulunduğunuz yerde sunulmaz. Model seçiciden başka bir model seçin veya Ayarlar → Sağlayıcılar bölümünden bir sağlayıcıya bağlanın.</string>
     <string name="chat_copy_code">Kodu kopyala</string>
@@ -1523,6 +1536,10 @@
     <plurals name="usage_turns">
         <item quantity="one">%d tur</item>
         <item quantity="other">%d tur</item>
+    </plurals>
+    <plurals name="usage_subchats">
+        <item quantity="one">%d alt sohbet</item>
+        <item quantity="other">%d alt sohbet</item>
     </plurals>
     <plurals name="usage_unreadable">
         <item quantity="one">%d sohbet okunamadığından kullanımı eksik.</item>

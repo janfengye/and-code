@@ -366,6 +366,11 @@
     <string name="runtime_usage_label">Utilisation de l\'environnement d\'exécution</string>
     <string name="device_free_space_label">Espace libre de l\'appareil</string>
     <string name="opencode_update_title">Mises à jour OpenCode</string>
+    <string name="opencode_bundled_version_metric">Fournie avec l\'app</string>
+    <string name="opencode_version_held_note">La recherche de mises à jour est désactivée tant qu\'OpenCode reste en %1$s.</string>
+    <string name="opencode_hold_version_title">Rester sur cette version</string>
+    <string name="opencode_hold_version_body">Ne cherche plus de nouvelles versions d\'OpenCode. Quand l\'app elle-même se met à jour, OpenCode passe quand même à la version qu\'elle fournit.</string>
+    <string name="opencode_no_rollback_note">Pas encore de version précédente sur cet appareil. Une est gardée après la première mise à jour.</string>
     <string name="agent_version_label">Version</string>
     <string name="agent_status_ready">Prêt</string>
     <string name="agent_status_sign_in_required">Connexion requise</string>
@@ -1016,6 +1021,14 @@
     <string name="chat_error_zen_free_tier_title">Les modèles gratuits OpenCode nécessitent une connexion Zen</string>
     <string name="chat_error_zen_free_tier_body">OpenCode réserve ses modèles gratuits au bureau et à la CLI officiels, sauf si vous vous connectez à OpenCode Zen. Connectez OpenCode dans Paramètres → Fournisseurs, ou utilisez un autre fournisseur.</string>
     <string name="chat_error_zen_free_tier_action">Ouvrir les fournisseurs</string>
+    <string name="chat_error_zen_free_quota_title">Les modèles gratuits d\'OpenCode ont atteint leur limite</string>
+    <string name="chat_error_zen_free_quota_body">Les modèles gratuits d\'OpenCode Zen ont un quota d\'utilisation, épuisé pour le moment. Il se renouvelle au bout d\'un moment. Pour continuer tout de suite, choisissez un modèle d\'un fournisseur connecté ou abonnez-vous à OpenCode Go.</string>
+    <string name="chat_error_interrupted_title">Cette réponse a été interrompue</string>
+    <string name="chat_error_interrupted_body">AndCode s\'est fermé avant la fin de cette réponse. Ce qui a été fait jusqu\'ici reste au-dessus, et aucun outil ne se relance tout seul. Touchez Continuer pour reprendre d\'ici.</string>
+    <string name="chat_error_interrupted_continue">Continuer</string>
+    <string name="chat_interrupted_continue_prompt">L\'app s\'est fermée avant la fin de ta dernière réponse. Reprends la tâche là où tu t\'es arrêté. Vérifie l\'état de ce qu\'un outil était en train de faire avant de le relancer.</string>
+    <string name="chat_error_pick_model">Choisir un autre modèle</string>
+    <string name="chat_error_model_in_use">Cette discussion utilise %1$s</string>
     <string name="chat_error_region_locked_title">Ce modèle n\'est pas disponible dans votre région</string>
     <string name="chat_error_region_locked_body">Le modèle de cette discussion, ou celui du runtime par défaut si aucun n\'est choisi, n\'est pas proposé là où vous êtes. Choisissez un autre modèle dans le sélecteur de modèles, ou connectez un fournisseur dans Paramètres → Fournisseurs.</string>
     <string name="chat_copy_code">Copier le code</string>
@@ -1506,6 +1519,11 @@
         <item quantity="one">%d tour</item>
         <item quantity="many">%d tours</item>
         <item quantity="other">%d tours</item>
+    </plurals>
+    <plurals name="usage_subchats">
+        <item quantity="one">%d sous-discussion</item>
+        <item quantity="many">%d sous-discussions</item>
+        <item quantity="other">%d sous-discussions</item>
     </plurals>
     <plurals name="usage_unreadable">
         <item quantity="one">%d chat n\'a pas pu être lu ; son utilisation manque.</item>

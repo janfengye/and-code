@@ -350,6 +350,11 @@
     <string name="runtime_usage_label">运行时使用量</string>
     <string name="device_free_space_label">设备可用空间</string>
     <string name="opencode_update_title">OpenCode 更新</string>
+    <string name="opencode_bundled_version_metric">本应用自带的版本</string>
+    <string name="opencode_version_held_note">OpenCode 保持在 %1$s，因此不会检查更新。</string>
+    <string name="opencode_hold_version_title">保持此版本</string>
+    <string name="opencode_hold_version_body">不再查找更新的 OpenCode 版本。应用本身更新时，仍会把 OpenCode 升到应用自带的版本。</string>
+    <string name="opencode_no_rollback_note">此设备上还没有可退回的旧版本。第一次更新后会保留一个。</string>
     <string name="agent_version_label">版本</string>
     <string name="agent_status_ready">可用</string>
     <string name="agent_status_sign_in_required">需要登录</string>
@@ -998,6 +1003,14 @@
     <string name="chat_error_zen_free_tier_title">OpenCode 免费模型需要登录 Zen</string>
     <string name="chat_error_zen_free_tier_body">除非登录 OpenCode Zen，否则 OpenCode 仅允许在官方桌面端和 CLI 中使用免费模型。请在设置 → 提供方中连接 OpenCode，或使用其他提供方。</string>
     <string name="chat_error_zen_free_tier_action">打开提供方</string>
+    <string name="chat_error_zen_free_quota_title">OpenCode 免费模型已达上限</string>
+    <string name="chat_error_zen_free_quota_body">OpenCode Zen 的免费模型有使用额度，目前已用完，过一段时间会恢复。要立即继续，请选择已连接提供商的模型，或订阅 OpenCode Go。</string>
+    <string name="chat_error_interrupted_title">此回复已中断</string>
+    <string name="chat_error_interrupted_body">AndCode 在此回复完成前关闭了。已完成的内容保留在上方，工具不会自行重新运行。点按“继续”即可从这里接着进行。</string>
+    <string name="chat_error_interrupted_continue">继续</string>
+    <string name="chat_interrupted_continue_prompt">上一次回复完成前应用已关闭。请从停下的地方继续这项任务。重新运行之前，请先检查工具正在进行的操作的当前状态。</string>
+    <string name="chat_error_pick_model">选择其他模型</string>
+    <string name="chat_error_model_in_use">此聊天使用 %1$s</string>
     <string name="chat_error_region_locked_title">此模型在你所在的地区不可用</string>
     <string name="chat_error_region_locked_body">此聊天使用的模型（未选择时为运行时的默认模型）在你所在的地区不提供。请在模型选择器中选择其他模型，或在设置 → 提供方中连接一个提供方。</string>
     <string name="chat_copy_code">复制代码</string>
@@ -1484,6 +1497,9 @@
     <string name="usage_total_tokens">Token 总数</string>
     <plurals name="usage_turns">
         <item quantity="other">%d 轮</item>
+    </plurals>
+    <plurals name="usage_subchats">
+        <item quantity="other">%d 个子聊天</item>
     </plurals>
     <plurals name="usage_unreadable">
         <item quantity="other">有 %d 个聊天无法读取，其用量未计入。</item>

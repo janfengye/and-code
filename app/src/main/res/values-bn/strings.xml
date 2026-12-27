@@ -297,6 +297,11 @@
     <string name="runtime_usage_label">রানটাইম ব্যবহার</string>
     <string name="device_free_space_label">ডিভাইসের খালি জায়গা</string>
     <string name="opencode_update_title">OpenCode আপডেট</string>
+    <string name="opencode_bundled_version_metric">এই অ্যাপের সঙ্গে আসা সংস্করণ</string>
+    <string name="opencode_version_held_note">OpenCode %1$s-এ থাকা পর্যন্ত আপডেট খোঁজা বন্ধ থাকবে।</string>
+    <string name="opencode_hold_version_title">এই সংস্করণেই থাকুন</string>
+    <string name="opencode_hold_version_body">নতুন OpenCode রিলিজ আর খোঁজা হবে না। অ্যাপ নিজে আপডেট হলে OpenCode তবুও অ্যাপের সঙ্গে আসা সংস্করণ পর্যন্ত উঠবে।</string>
+    <string name="opencode_no_rollback_note">এই ডিভাইসে এখনো কোনো আগের সংস্করণ নেই। প্রথম আপডেটের পর একটি রাখা হয়।</string>
     <string name="agent_version_label">সংস্করণ</string>
     <string name="agent_status_ready">প্রস্তুত</string>
     <string name="agent_status_sign_in_required">সাইন-ইন প্রয়োজন</string>
@@ -909,6 +914,14 @@
     <string name="chat_error_zen_free_tier_title">OpenCode-এর ফ্রি মডেলের জন্য Zen লগইন প্রয়োজন</string>
     <string name="chat_error_zen_free_tier_body">OpenCode Zen-এ সাইন ইন না করলে OpenCode তার ফ্রি মডেল শুধু অফিশিয়াল ডেস্কটপ ও CLI-এ সীমিত রাখে। সেটিংস → প্রোভাইডারে OpenCode সংযুক্ত করুন, অথবা অন্য প্রোভাইডার ব্যবহার করুন।</string>
     <string name="chat_error_zen_free_tier_action">প্রোভাইডার খুলুন</string>
+    <string name="chat_error_zen_free_quota_title">OpenCode-এর ফ্রি মডেল সীমায় পৌঁছেছে</string>
+    <string name="chat_error_zen_free_quota_body">OpenCode Zen-এর ফ্রি মডেলের ব্যবহারের একটি সীমা আছে, এবং এখন তা শেষ। কিছুক্ষণ পরে আবার পাওয়া যাবে। এখনই চালিয়ে যেতে, সংযুক্ত কোনো প্রোভাইডারের মডেল বেছে নিন, অথবা OpenCode Go-তে সাবস্ক্রাইব করুন।</string>
+    <string name="chat_error_interrupted_title">এই উত্তরটি মাঝপথে থেমে গেছে</string>
+    <string name="chat_error_interrupted_body">এই উত্তর শেষ হওয়ার আগেই AndCode বন্ধ হয়ে গেছে। এখন পর্যন্ত যা হয়েছে তা ওপরে আছে, আর কোনো টুল নিজে থেকে আবার চলবে না। এখান থেকে এগোতে চালিয়ে যান-এ ট্যাপ করুন।</string>
+    <string name="chat_error_interrupted_continue">চালিয়ে যান</string>
+    <string name="chat_interrupted_continue_prompt">তোমার শেষ উত্তর শেষ হওয়ার আগেই অ্যাপটি বন্ধ হয়ে গেছে। যেখানে থেমেছিলে সেখান থেকে কাজটি চালিয়ে যাও। কোনো টুল আবার চালানোর আগে সেটি যা করছিল তার বর্তমান অবস্থা দেখে নাও।</string>
+    <string name="chat_error_pick_model">অন্য মডেল বেছে নিন</string>
+    <string name="chat_error_model_in_use">এই চ্যাট %1$s ব্যবহার করছে</string>
     <string name="chat_error_region_locked_title">এই মডেল আপনার অঞ্চলে পাওয়া যায় না</string>
     <string name="chat_error_region_locked_body">এই চ্যাট যে মডেল ব্যবহার করছিল — বা কোনোটি বেছে না নিলে রানটাইমের ডিফল্ট মডেল — আপনার অঞ্চলে পাওয়া যায় না। মডেল পিকার থেকে অন্য মডেল বেছে নিন, অথবা সেটিংস → প্রোভাইডারে একটি প্রোভাইডার সংযুক্ত করুন।</string>
     <string name="chat_copy_code">কোড কপি করুন</string>
@@ -1552,6 +1565,10 @@
     <plurals name="usage_turns">
         <item quantity="one">%dটি টার্ন</item>
         <item quantity="other">%dটি টার্ন</item>
+    </plurals>
+    <plurals name="usage_subchats">
+        <item quantity="one">%d সাব-চ্যাট</item>
+        <item quantity="other">%d সাব-চ্যাট</item>
     </plurals>
     <plurals name="usage_unreadable">
         <item quantity="one">%dটি চ্যাট পড়া যায়নি, তাই তার ব্যবহারের তথ্য নেই।</item>
