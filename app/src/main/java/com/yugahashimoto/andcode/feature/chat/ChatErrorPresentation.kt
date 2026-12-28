@@ -20,6 +20,12 @@ internal enum class ChatErrorKind {
 
     /** The app's process went away while the reply ran (#992): the reply so far is kept, and the user can go on. */
     INTERRUPTED,
+
+    /** The local runtime's process ended while the reply ran (#1016): kept, and the user can go on as after [INTERRUPTED]. */
+    RUNTIME_STOPPED,
+
+    /** The model wrote its tool call as reply text, so nothing ran (#1028). */
+    MALFORMED_TOOL_CALL,
     GENERIC,
 }
 
@@ -96,6 +102,10 @@ internal fun classifyChatError(message: String?): ChatErrorKind? {
     return when {
         // The runtime's own wording for a reply it found left behind; see INTERRUPTED_TURN_MESSAGE.
         normalized.contains("app closed while this reply was running") -> ChatErrorKind.INTERRUPTED
+        // The same for a reply the runtime's process ending cut off; see RUNTIME_STOPPED_TURN_MESSAGE.
+        normalized.contains("local runtime stopped while this reply was running") -> ChatErrorKind.RUNTIME_STOPPED
+        // The chat's own notice for leaked call markup; see MALFORMED_TOOL_CALL_MESSAGE.
+        normalized.contains("wrote a tool call as text") -> ChatErrorKind.MALFORMED_TOOL_CALL
         runtimeNotReadySignals.any(normalized::contains) -> ChatErrorKind.RUNTIME_NOT_READY
         zenFreeTierSignals.any(normalized::contains) -> ChatErrorKind.ZEN_FREE_TIER
         zenFreeQuotaSignals.any(normalized::contains) -> ChatErrorKind.ZEN_FREE_QUOTA
@@ -189,8 +199,15 @@ internal fun guidedErrorText(kind: ChatErrorKind?): Pair<Int, Int>? =
             R.string.chat_error_region_locked_title to R.string.chat_error_region_locked_body
         ChatErrorKind.INTERRUPTED ->
             R.string.chat_error_interrupted_title to R.string.chat_error_interrupted_body
+        ChatErrorKind.RUNTIME_STOPPED ->
+            R.string.chat_error_runtime_stopped_title to R.string.chat_error_runtime_stopped_body
+        ChatErrorKind.MALFORMED_TOOL_CALL ->
+            R.string.chat_error_malformed_tool_call_title to R.string.chat_error_malformed_tool_call_body
         else -> null
     }
+
+/** Whether the turn can be gone on with from where it stopped, so its card offers Continue (#992, #1016). */
+internal fun ChatErrorKind?.offersContinue(): Boolean = this == ChatErrorKind.INTERRUPTED || this == ChatErrorKind.RUNTIME_STOPPED
 
 /** Whether the way out of this error is another model, so its card offers the model picker first. */
 internal fun ChatErrorKind?.picksAnotherModel(): Boolean = this == ChatErrorKind.ZEN_FREE_QUOTA || this == ChatErrorKind.MODEL_REGION_LOCKED

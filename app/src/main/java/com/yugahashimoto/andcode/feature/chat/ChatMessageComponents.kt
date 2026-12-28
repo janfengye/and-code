@@ -215,10 +215,18 @@ fun TimelineEntryRow(
         is TimelineEntry.Image -> ImagePartView(entry.part, onImageClick)
         is TimelineEntry.Error -> ErrorPartCard(entry.part, errorActions)
         is TimelineEntry.Activity ->
-            AssistantActivityRow(
-                parts = entry.parts,
-                onClick = { onOpenActivity(entry.id) },
-            )
+            if (entry.fileChanges.isNotEmpty()) {
+                FileChangeRows(
+                    part = entry.parts.singleOrNull() as? ChatPart.Tool,
+                    changes = entry.fileChanges,
+                    onClick = { onOpenActivity(entry.id) },
+                )
+            } else {
+                AssistantActivityRow(
+                    parts = entry.parts,
+                    onClick = { onOpenActivity(entry.id) },
+                )
+            }
         is TimelineEntry.Subagent ->
             SubagentCard(
                 meta = entry.meta,
@@ -282,7 +290,7 @@ private fun ErrorPartCard(
                 color = MaterialTheme.colorScheme.onSurface,
                 style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
             )
-            if (kind == ChatErrorKind.INTERRUPTED) {
+            if (kind.offersContinue()) {
                 if (onSendReply != null && sessionId != null) InterruptedTurnActions(sessionId, onSendReply)
             } else if (guided != null && onPickModel != null && kind.picksAnotherModel()) {
                 GuidedErrorActions(onPickModel, onOpenProviderSettings)
@@ -759,7 +767,8 @@ private fun CodeBlockView(code: String) {
     val context = LocalContext.current
     // Code fences can hold generated output of any size. Show a bounded slice, but copy the full
     // `code` from the button below.
-    val boundedCode = remember(code) { boundTextForDisplay(code) }
+    // Bounded first, so a block of megabytes is not copied whole just to drop its blank edges.
+    val boundedCode = remember(code) { boundTextForDisplay(code).let { it.copy(text = it.text.withoutBlankEdgeLines()) } }
     Surface(
         modifier = Modifier.fillMaxWidth().replyActions(),
         shape = RoundedCornerShape(10.dp),

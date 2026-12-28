@@ -78,7 +78,6 @@ import kotlinx.serialization.json.put
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
-import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
@@ -299,8 +298,9 @@ class LocalOpenCodeAcpRuntime(
         val runningTurns = activeTurns.entries.toList()
         runningTurns.forEach { (sessionId, turn) ->
             if (activeTurns.remove(sessionId, turn)) {
+                // Saved before the cancel, so the turn's own cancellation cannot save it first without the mark.
+                settleInterruptedTurn(sessionId, turn.liveMessage, clearTranslator = true, runtimeStopped = true)
                 turn.job.cancel()
-                settleInterruptedTurn(sessionId, turn.liveMessage, clearTranslator = true)
                 events.tryEmit(runtimeRestarted(sessionId))
             }
         }
@@ -397,8 +397,9 @@ class LocalOpenCodeAcpRuntime(
         val inFlight = activeTurns.entries.toList()
         inFlight.forEach { (sessionId, turn) ->
             if (activeTurns.remove(sessionId, turn)) {
+                // Saved before the cancel, so the turn's own cancellation cannot save it first without the mark.
+                settleInterruptedTurn(sessionId, turn.liveMessage, clearTranslator = true, runtimeStopped = true)
                 turn.job.cancel()
-                settleInterruptedTurn(sessionId, turn.liveMessage, clearTranslator = true)
                 events.tryEmit(runtimeRestarted(sessionId))
             }
         }
@@ -441,13 +442,17 @@ class LocalOpenCodeAcpRuntime(
         sessionId: String,
         liveMessage: LiveAssistantMessage,
         clearTranslator: Boolean,
+        runtimeStopped: Boolean = false,
     ) {
         if (liveAssistantMessages.remove(sessionId, liveMessage)) {
-            messageStore.upsert(sessionId, liveMessage.toOpenCodeMessage(completedAt = nowMillis()))
+            val now = nowMillis()
+            val closed = liveMessage.toOpenCodeMessage(completedAt = now)
+            // A reply the runtime's end cut off reads as interrupted, with Continue, not as finished (#1016).
+            messageStore.upsert(sessionId, if (runtimeStopped) closed.settledAsInterrupted(now, RUNTIME_STOPPED_TURN_MESSAGE) else closed)
             messageStore.flush()
         }
         if (clearTranslator) {
-            messageStore.settleRunningTools(sessionId, "Local OpenCode ACP process exited")
+            messageStore.settleRunningTools(sessionId, RUNTIME_STOPPED_TOOL_MESSAGE)
             expirePendingRequests(sessionId)
         }
     }
@@ -473,12 +478,20 @@ class LocalOpenCodeAcpRuntime(
             val client = ensureClient()
             val archived = archivedSessionStore.all()
             val customTitles = sessionTitleStore.all()
-            fetchAllSessions(client, directory).map { info ->
+            // One clock reading for the whole list: a chat with no time of its own then keeps the
+            // place the agent listed it in, rather than each later one looking newer (#1003).
+            val listedAt = nowMillis()
+            fetchAllSessions(client, directory).mapIndexed { index, info ->
                 val cwd = info.cwd?.takeIf(String::isNotBlank) ?: directory ?: WORKSPACE_ROOT
                 sessionDirectories[info.sessionId] = cwd
                 val resolvedTitle = customTitles[info.sessionId]?.takeIf(String::isNotBlank) ?: info.title.orEmpty()
                 if (resolvedTitle.isNotBlank()) sessionTitles[info.sessionId] = resolvedTitle
-                toOpenCodeSession(info, archivedAt = archived[info.sessionId], customTitle = customTitles[info.sessionId])
+                toOpenCodeSession(
+                    info,
+                    archivedAt = archived[info.sessionId],
+                    customTitle = customTitles[info.sessionId],
+                    unknownTimeFallback = listedAt - index,
+                )
             }.filter { it.time.archived == null }
         }
 
@@ -1086,7 +1099,7 @@ class LocalOpenCodeAcpRuntime(
             if (client.isClosed) {
                 val turn = activeTurns[sessionId]
                 if (turn != null && turn.turnId == turnId && activeTurns.remove(sessionId, turn)) {
-                    settleInterruptedTurn(sessionId, liveMessage, clearTranslator = true)
+                    settleInterruptedTurn(sessionId, liveMessage, clearTranslator = true, runtimeStopped = true)
                     events.tryEmit(runtimeRestarted(sessionId))
                 }
             } else {
@@ -1965,8 +1978,11 @@ class LocalOpenCodeAcpRuntime(
         info: AcpSessionInfo,
         archivedAt: Long?,
         customTitle: String? = null,
+        unknownTimeFallback: Long = nowMillis(),
     ): OpenCodeSession {
-        val updatedMillis = parseIsoMillis(info.updatedAt) ?: nowMillis()
+        // Without a time from the agent, the chat keeps the place the agent listed it in (#1003).
+        // Saved messages are no stand-in: replayed history is stored with the time it was read.
+        val updatedMillis = parseSessionTimeMillis(info.updatedAt) ?: unknownTimeFallback
         val childMeta = info.meta?.get("opencode/child-session") as? JsonObject
         val parentId = (childMeta?.get("parentID") as? JsonPrimitive)?.contentOrNull
         return OpenCodeSession(
@@ -2828,9 +2844,6 @@ class LocalOpenCodeAcpRuntime(
                 }
                 .toMap()
         }
-
-        private fun parseIsoMillis(iso: String?): Long? =
-            iso?.takeIf(String::isNotBlank)?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() }
 
         private fun extractDirectoryFromRpcError(error: AcpRpcException): String? =
             ((error.data as? JsonObject)?.get("directory") as? JsonPrimitive)?.contentOrNull
